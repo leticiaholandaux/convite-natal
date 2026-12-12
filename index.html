@@ -10,6 +10,7 @@
 <meta property="og:description" content="24 de dezembro, a partir das 21h. Você é nosso convidado!">
 <meta property="og:image" content="https://leticiaholandaux.github.io/convite-natal/assets/capa.jpg">
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -21,14 +22,43 @@ html{scroll-behavior:smooth}
 a{color:#F2C230}a:hover{color:#F7D35E}
 </style>
 <style>[hidden]{display:none !important}</style>
+<style>
+#abertura{position:fixed;inset:0;z-index:100;background:#0F2E20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;box-sizing:border-box;text-align:center;font-family:'Inter',system-ui,sans-serif;color:#FFF8EC;cursor:pointer;transition:opacity .6s ease .35s, visibility 0s linear .95s}
+#abertura.aberto{opacity:0;visibility:hidden}
+.presente{position:relative;width:170px;height:170px;animation:pula 1.6s ease-in-out infinite}
+.presente .tampa{position:absolute;left:0;top:34px;width:170px;height:38px;border-radius:6px;background:#C4281C;box-shadow:inset 0 -6px 0 #8E1C13;transition:transform .5s cubic-bezier(.3,1.4,.6,1)}
+.presente .pinos{position:absolute;top:-8px;left:18px;right:18px;display:flex;justify-content:space-between}
+.presente .pinos span{width:24px;height:8px;border-radius:4px 4px 0 0;background:#C4281C;box-shadow:inset -4px 0 0 #A82217}
+.presente .caixa{position:absolute;left:12px;top:72px;width:146px;height:98px;border-radius:6px;background:#C4281C;box-shadow:inset 0 -7px 0 #8E1C13, inset -5px 0 0 #A82217}
+.presente .fita{position:absolute;left:50%;top:0;bottom:0;width:24px;margin-left:-12px;background:#F2C230;box-shadow:inset -4px 0 0 #DDAE1F}
+.presente .laco{position:absolute;top:-30px;left:50%;width:76px;margin-left:-38px;display:flex;justify-content:space-between}
+.presente .laco span{width:32px;height:26px;border-radius:6px;background:#F2C230;box-shadow:inset 0 -5px 0 #C79A12}
+#abertura.aberto .tampa{transform:translateY(-60px) rotate(-14deg)}
+#abertura.aberto .presente{animation:none}
+@keyframes pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion: reduce){.presente{animation:none}}
+body.fechado{overflow:hidden}
+</style>
 </head>
-<body>
+<body class="fechado">
+<div id="abertura" role="button" tabindex="0" aria-label="Abrir o convite">
+  <div class="presente" aria-hidden="true">
+    <div class="caixa"><div class="fita"></div></div>
+    <div class="tampa"><div class="pinos"><span></span><span></span><span></span><span></span><span></span></div><div class="laco"><span></span><span></span></div><div class="fita"></div></div>
+  </div>
+  <p style="margin: 8px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #F2C230">Natal da família Primavera</p>
+  <p style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 34px; line-height: 1.05">Você recebeu<br>um convite!</p>
+  <span style="display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 28px; border-radius: 27px; background: #F2C230; box-shadow: inset 0 -4px 0 #C79A12; color: #1C1A14; font-size: 17px; font-weight: 700">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1A14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+    Toque para abrir
+  </span>
+</div>
 <div style="width: 100%; min-height: 100vh; background: #0F2E20; font-family: 'Inter', system-ui, sans-serif; color: #FFF8EC">
 
   <nav aria-label="Menu principal" style="position: sticky; top: 0; z-index: 20; background: rgba(15,46,32,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,248,236,0.08)">
     <div style="max-width: 520px; margin: 0 auto; height: 64px; padding: 0 16px 0 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between">
       <a href="#inicio" data-close-menu style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFF8EC">
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#2E8B4F"></rect><circle cx="10.5" cy="10.5" r="5" fill="#C4281C"></circle><circle cx="21.5" cy="10.5" r="5" fill="#F2C230"></circle><circle cx="10.5" cy="21.5" r="5" fill="#FFF8EC"></circle><circle cx="21.5" cy="21.5" r="5" fill="#C4281C"></circle></svg>
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 -1.25 32 32"><rect x="13.5" y="1" width="5" height="2.5" rx="1" fill="#F2C230"></rect><rect x="11" y="3" width="10" height="5.5" rx="1.2" fill="#F2C230"></rect><rect x="11" y="7.2" width="10" height="1.3" rx="0.6" fill="#C79A12"></rect><rect x="8" y="8.5" width="16" height="5" rx="1.2" fill="#2E8B4F"></rect><rect x="8" y="12.2" width="16" height="1.3" rx="0.6" fill="#1E6B3A"></rect><rect x="5" y="13.5" width="22" height="5" rx="1.2" fill="#2E8B4F"></rect><rect x="5" y="17.2" width="22" height="1.3" rx="0.6" fill="#1E6B3A"></rect><rect x="2" y="18.5" width="28" height="5" rx="1.2" fill="#2E8B4F"></rect><rect x="2" y="22.2" width="28" height="1.3" rx="0.6" fill="#1E6B3A"></rect><rect x="12.5" y="23.5" width="7" height="5" rx="1" fill="#7A4A22"></rect><rect x="12.5" y="27.2" width="7" height="1.3" rx="0.6" fill="#5A3416"></rect></svg>
         <span style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 17px">Natal da família Primavera</span>
       </a>
       <button type="button" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: rgba(255,248,236,0.1); display: flex; align-items: center; justify-content: center; cursor: pointer">
@@ -170,6 +200,18 @@ a{color:#F2C230}a:hover{color:#F7D35E}
 </div>
 <script>
 (function () {
+
+  // Tela de abertura: o toque abre o presente e libera a música
+  var abertura = document.getElementById('abertura');
+  function abrir() {
+    if (abertura.classList.contains('aberto')) return;
+    abertura.classList.add('aberto');
+    document.body.classList.remove('fechado');
+    setTimeout(function () { abertura.hidden = true; }, 1000);
+  }
+  abertura.addEventListener('click', abrir);
+  abertura.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
+
   // Menu
   var btn = document.getElementById('menu-btn');
   var menu = document.getElementById('menu');
